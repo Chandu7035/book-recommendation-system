@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+AI Book Recommendation
+
+</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top left,#2563eb,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed,transparent 30%),
+    #020617;
+
+    color:white;
+
+    padding:40px;
+}
+
+.container{
+
+    max-width:1300px;
+
+    margin:auto;
+}
+
+.title{
+
+    text-align:center;
+
+    margin-bottom:50px;
+}
+
+.title h1{
+
+    font-size:60px;
+
+    font-weight:800;
+
+    background:linear-gradient(
+        90deg,
+        #60a5fa,
+        #c084fc
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+.title p{
+
+    margin-top:15px;
+
+    color:#94a3b8;
+
+    font-size:20px;
+}
+
+.form-box{
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    margin-bottom:50px;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+input, select{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#1e293b;
+
+    color:white;
+
+    font-size:16px;
+
+    outline:none;
+}
+
+input::placeholder{
+
+    color:#94a3b8;
+}
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        90deg,
+        #3b82f6,
+        #8b5cf6
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.03);
+}
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+.card{
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    transition:0.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 0 25px rgba(
+        139,
+        92,
+        246,
+        0.4
+    );
+}
+
+.icon{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+}
+
+.book-title{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+    line-height:1.5;
+}
+
+.author{
+
+    color:#cbd5e1;
+
+    margin-bottom:18px;
+
+    font-size:16px;
+}
+
+.genre{
+
+    color:#60a5fa;
+
+    margin-bottom:18px;
+}
+
+.rating{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    background:#16a34a;
+
+    font-weight:bold;
+}
+
+.empty{
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:24px;
+
+    margin-top:60px;
+}
+
+.footer{
+
+    text-align:center;
+
+    margin-top:60px;
+
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+    .title h1{
+
+        font-size:40px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+
+        <h1>
+
+            📚 AI Book Recommendation
+
+        </h1>
+
+        <p>
+
+            Smart ML Based Recommendation System
+
+        </p>
+
+    </div>
+
+    <form method="POST">
+
+        <div class="form-box">
+
+            <div class="form-grid">
+
+                <input
+                type="text"
+                name="book"
+                placeholder="Optional: Search Book">
+
+                <select name="rating">
+
+                    <option value="3">
+                        Minimum Rating 3+
+                    </option>
+
+                    <option value="4">
+                        Minimum Rating 4+
+                    </option>
+
+                    <option value="4.5">
+                        Minimum Rating 4.5+
+                    </option>
+
+                </select>
+
+                <select name="genre">
+
+                    <option value="All">
+                        All Genres
+                    </option>
+
+                    <option value="Programming">
+                        Programming
+                    </option>
+
+                    <option value="Fantasy">
+                        Fantasy
+                    </option>
+
+                    <option value="Romance">
+                        Romance
+                    </option>
+
+                    <option value="Mystery">
+                        Mystery
+                    </option>
+
+                    <option value="Business">
+                        Business
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                </select>
+
+                <button type="submit">
+
+                    Recommend Books
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    {% if recommendations %}
+
+    <div class="cards">
+
+        {% for book in recommendations %}
+
+        <div class="card">
+
+            <div class="icon">
+                📖
+            </div>
+
+            <div class="book-title">
+
+                {{ book.title }}
+
+            </div>
+
+            <div class="author">
+
+                ✍ {{ book.author }}
+
+            </div>
+
+            <div class="genre">
+
+                📚 {{ book.genre }}
+
+            </div>
+
+            <div class="rating">
+
+                ⭐ {{ book.rating }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        Search books or choose filters
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+
+        Powered by Flask • Machine Learning • Cosine Similarity
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
